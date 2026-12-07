@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe3ea">
+<title>Happy Birthday, My Love ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Caveat:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="ambient" aria-hidden="true"></div>
+
+<!-- Music control -->
+<button id="musicBtn" class="music" aria-label="Toggle music" aria-pressed="false">🎵 Music OFF</button>
+<audio id="bgm" loop preload="none"><source src="audio/birthday-music.mp3" type="audio/mpeg"></audio>
+
+<!-- 2. Opening screen -->
+<section id="intro" class="screen intro">
+  <div class="glow-heart" aria-hidden="true">❤</div>
+  <h1 class="script">Hey My Love... ❤️</h1>
+  <p class="lead">Someone has created a little world just for you.</p>
+  <button id="openBtn" class="btn">Open Your Surprise 🎁</button>
+</section>
+
+<main id="site" class="hidden">
+
+  <!-- 3. Birthday celebration -->
+  <section id="celebrate" class="screen">
+    <h1 class="title">Happy Birthday, My Love! ❤️</h1>
+    <p class="lead">Today is not just your birthday, it's the day the most beautiful person in my world came into existence.</p>
+    <div class="cake" aria-hidden="true">
+      <div class="candles">
+        <span><i></i></span><span><i></i></span><span><i></i></span>
+      </div>
+      <div class="tier t1"></div><div class="tier t2"></div><div class="plate"></div>
+    </div>
+    <button id="wishBtn" class="btn">Make a Wish ✨</button>
+    <p id="wishText" class="wish" role="status"></p>
+    <a href="#gallery" class="hint">Scroll down, there's more 💕</a>
+  </section>
+
+  <!-- 4. Gallery -->
+  <section id="gallery" class="block">
+    <h2 class="title">10 Moments, Endless Memories ❤️</h2>
+    <p class="sub">Every picture holds a little piece of happiness that I never want to forget.</p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- 5. Letter -->
+  <section id="letter" class="block">
+    <h2 class="title">A Letter For You 💌</h2>
+    <button id="envelope" class="envelope" aria-expanded="false" aria-controls="paper">
+      <span class="flap"></span><span class="env-body">💌</span>
+    </button>
+    <button id="letterBtn" class="btn">Open My Heart 💌</button>
+    <article id="paper" class="paper" hidden>
+      <p>My Love ❤️,</p>
+      <p>I don't know how to explain how special you are to me.</p>
+      <p>You are the reason behind so many of my smiles. Your happiness means so much to me, and even the smallest moments with you become beautiful memories.</p>
+      <p>I may not always have the perfect words to express my feelings, but one thing I know for sure: you hold a very special place in my heart.</p>
+      <p>I wish that your life is always filled with happiness, success, peace and endless reasons to smile.</p>
+      <p>May all your dreams come true. May you achieve everything you work so hard for.</p>
+      <p>And whenever life gets difficult, remember that there is someone who believes in you, supports you and wishes to see you happy every single day.</p>
+      <p>Happy Birthday, My Love!</p>
+      <p>Keep smiling, keep shining and always be the beautiful person you are.</p>
+      <p class="sign">With all my love,<br>Yours Forever ❤️</p>
+    </article>
+  </section>
+
+  <!-- 6. Reasons -->
+  <section id="reasons" class="block">
+    <h2 class="title">10 Reasons Why You Are Special</h2>
+    <div id="reasonList" class="reasons"></div>
+  </section>
+
+  <!-- 7. Secret surprise -->
+  <section id="secret" class="screen">
+    <h2 class="title">Wait... I have one more surprise for you! 🥺❤️</h2>
+    <button id="secretBtn" class="btn pulse">Click If You Love Me ❤️</button>
+  </section>
+
+  <!-- 9. Final -->
+  <section id="final" class="screen final">
+    <div class="glow-heart" aria-hidden="true">❤</div>
+    <h2 class="title">Happy Birthday Once Again, My Love! ❤️</h2>
+    <p class="lead">May your smile never fade, your dreams never stop and your heart always remain happy.</p>
+    <p class="lead">Today, tomorrow and always... You deserve all the happiness in the world.</p>
+    <p class="signature">Made With Endless Love, Just For You ❤️</p>
+  </section>
+</main>
+
+<!-- Secret message overlay -->
+<div id="love" class="overlay" hidden role="dialog" aria-modal="true" aria-label="A message for you">
+  <div class="love-inner">
+    <p>If I could make one wish today, it would be to see you smiling like this forever.</p>
+    <p>You are not just a part of my life.</p>
+    <p>You are one of the most beautiful reasons behind it.</p>
+    <h2 class="script big">I LOVE YOU, MY LOVE! ❤️</h2>
+    <button id="hugBtn" class="btn">One More Hug? 🤗</button>
+    <div id="hug" class="hug" hidden aria-live="polite">
+      <span class="h1">❤</span><span class="hugface">🤗</span><span class="h2">❤</span>
+      <p>Sending you the warmest hug ever.</p>
+    </div>
+    <button id="closeLove" class="btn ghost">Continue 💕</button>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav next" id="lbNext" aria-label="Next photo">›</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
